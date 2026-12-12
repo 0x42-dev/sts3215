@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STS3215 servo, exploded</title>
+<meta name="claude:search" content="Interactive 3D exploded view of a 12 V serial bus servo, built with three.js. Assemble and disassemble the case, four-stage spur gear train, brushed DC motor, output bearing, servo horn, encoder magnet and double-sided control board, run the motor to watch the gears mesh with a live encoder count, and read the gear ratios and identified chips. Looks like a CAD exploded assembly on a light grey studio stage.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1a17);--ink:light-dark(#10201c,#e6f0ec);--mute:light-dark(#4d615b,#9fb5ad);--line:light-dark(#d9e3df,#25362f);--panel:light-dark(#f3f7f5,#14241f);--g:#24364a;--lime:#d9e4ef;--coral:#ff6f59}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--g);color:#fff}
+.top .in{max-width:1240px;margin:0 auto;padding:22px 20px 18px;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(28px,4.4vw,44px)}
+.top p{margin:6px 0 0;color:var(--lime);max-width:66ch}
+.top small{color:#b8c6d6;font-size:13px;max-width:44ch}
+</style>
+<header class="top"><div class="in">
+  <div>
+    <h1>Explore STS3215 servo in 3D</h1>
+    <p>Brushed DC motor, four spur stages to 345:1, one AS5600 on the output shaft and a GD32F130 running it all.</p>
+  </div>
+  <small>Tooth counts and chips are as found in the servo. Gear positions follow the real gearbox layout; gear modules and heights are estimated.</small>
+</div></header>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:16px 16px 8px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.wrap{grid-template-columns:minmax(0,1fr) 340px}}
+.stage{display:flex;flex-direction:column;height:clamp(500px,80vh,840px);border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#ffffff 0%,#e8ecf1 60%,#d3dae2 100%);}
+.vp{touch-action:none}
+.stage canvas{display:block;width:100%;height:100%}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.msg{position:absolute;inset:0;display:grid;place-items:center;color:#24364a;font-size:15px}
+.lbl{position:absolute;left:0;top:0;padding:3px 9px;border-radius:999px;background:rgba(31,41,51,.9);color:#fff;font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer;border:1px solid rgba(255,255,255,.2);transition:opacity .2s}
+.lbl.on{background:var(--coral);color:#1a0d0a;border-color:var(--coral)}
+.hint{position:absolute;left:12px;bottom:10px;color:#5b6775;font-size:13px;pointer-events:none}
+.vp{position:relative;flex:1 1 auto;min-height:0}
+.tools{flex:none;margin:0 8px 8px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:end;background:rgba(255,255,255,.9);border:1px solid #cfd6de;border-radius:12px;padding:8px 10px;color:#1f2933}
+.tools .row{flex:1 1 100%}
+.tools .btn{background:#fff;color:#1f2933;border-color:#cfd6de;min-height:40px;padding:0 12px}
+.tools .btn.pri{background:var(--g);color:#fff;border-color:var(--g)}
+.tools .btn[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#1a0d0a}
+.tools .sl{flex:1 1 180px;margin:0;color:#4a5563}
+.hint{top:10px;bottom:auto!important}
+.sl[hidden]{display:none}
+@media(max-width:900px){.hint{display:none}}
+@media(max-width:600px){
+.wrap{padding:8px 8px 4px;gap:10px}
+.stage{height:clamp(480px,86svh,760px);border-radius:10px}
+.tools{margin:0 6px 6px;padding:6px 8px;gap:4px 10px}
+.tools .row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tools .row::-webkit-scrollbar{display:none}
+.tools .btn{flex:none;min-height:40px;padding:0 11px;font-size:14px}
+.tools .sl{flex:1 1 100%;font-size:13px}
+.tools .sl input{height:26px}
+.read{left:8px;right:8px;top:8px;font-size:12px;padding:6px 10px;text-align:center}
+.lbl{font-size:12px;padding:2px 8px}
+.top .in{padding:16px 14px 14px}
+.top p{font-size:15px}
+.top small{display:none}
+.read{font-size:11.5px}
+.parts{grid-template-columns:minmax(0,1fr)}
+}
+.read{position:absolute;right:10px;top:10px;background:rgba(31,41,51,.9);color:var(--lime);font:500 13px/1.5 Inter,sans-serif;padding:8px 12px;border-radius:10px;font-variant-numeric:tabular-nums;pointer-events:none}
+.read b{color:#fff;font-weight:600}
+</style>
+<main class="wrap">
+<section class="stage" id="stage" aria-label="3D servo view">
+ <div class="vp" id="vp">
+  <canvas id="cv"></canvas>
+  <svg id="lines"></svg>
+  <div id="labels"></div>
+  <div class="read" id="read">Motor <b id="rM">0.0</b> rev · Output <b id="rO">0.0°</b> · AS5600 <b id="rA">0</b></div>
+  <div class="msg" id="msg">Loading 3D engine…</div>
+  <div class="hint">Drag to orbit, scroll or pinch to zoom, tap a part</div>
+ </div>
+  <div class="tools">
+    <div class="row">
+      <button class="btn pri" id="bAsm">Assemble</button>
+      <button class="btn" id="bRun" aria-pressed="false">Run motor</button>
+      <button class="btn" id="bReal" aria-pressed="false">Real speed</button>
+      <button class="btn" id="bDir" aria-label="Direction">Forward ⟳</button>
+      <button class="btn" id="bCut" aria-pressed="false">Cut-away</button>
+      <button class="btn" id="bXr" aria-pressed="true">X-ray case</button>
+      <button class="btn" id="bView">Reset view</button>
+    </div>
+    <label class="sl">Explode <input type="range" id="ex" min="0" max="100" value="0"></label>
+    <label class="sl" id="slS">Motor speed (slowed): <span id="spV">3 rev/s</span><input type="range" id="sp" min="1" max="40" value="6"></label>
+    <label class="sl" id="slR" hidden>Output speed: <span id="srV"></span><input type="range" id="sr" min="0.5" max="45" step="0.5" value="15"></label>
+  </div>
+</section>
+
+<style>
+.side{display:grid;gap:14px;align-content:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:500}
+.btn.pri{background:var(--g);color:#fff;border-color:var(--g)}
+.btn[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#1a0d0a}
+.sl{display:grid;gap:2px;margin-top:10px;font-size:14px;color:var(--mute)}
+.sl input{width:100%;accent-color:var(--coral);height:28px}
+.info h2{font-size:24px}
+.info p{margin:8px 0 0}
+.info .note{color:var(--mute);font-size:15px}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+.parts button{min-height:40px;text-align:start;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
+.parts button.on{border-color:var(--coral);box-shadow:inset 3px 0 0 var(--coral)}
+.card h3{font-size:16px}
+</style>
+<aside class="side">
+  <div class="card info" id="info" aria-live="polite"></div>
+  <div class="card">
+    <h3>Parts, in disassembly order</h3>
+    <div class="parts" id="plist"></div>
+  </div>
+</aside>
+</main>
+
+<style>
+.sec{max-width:1240px;margin:0 auto;padding:20px 16px}
+.sec h2{font-size:clamp(24px,3vw,32px)}
+.sec>p{color:var(--mute);margin:8px 0 16px;max-width:70ch}
+.stages{display:grid;gap:10px}
+.st{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5em;gap:12px;align-items:center}
+.st .nm{font-size:14px}.st .nm b{display:block;font-size:15px}
+.bar{height:30px;border-radius:6px;background:var(--line);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--g);display:flex;align-items:center;padding-left:10px;color:#fff;font-size:13px;font-style:normal;white-space:nowrap}
+.st .v{font:600 18px "Inter Tight",sans-serif;text-align:end;font-variant-numeric:tabular-nums}
+.st.tot .bar i{background:var(--coral);color:#1a0d0a}
+@media(max-width:600px){.st{grid-template-columns:minmax(0,1fr) 4.5em}.st .bar{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="sec" id="gears">
+  <h2>345:1 comes from four small stages</h2>
+  <p>Tooth counts: 54/10 × 45/11 × 45/11 × 42/11 = 345.06. Bar length is the cumulative reduction on a log scale. At 45 rpm output (12 V, no load), the motor spins at about 15,500 rpm.</p>
+  <div class="stages" id="stages"></div>
+</section>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td:first-child{font-weight:600;white-space:nowrap}
+.cf{font-size:13px;color:var(--mute)}
+.cn{color:var(--coral);font-weight:600}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:400}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<section class="sec" id="bom">
+  <h2>What is on the board</h2>
+  <p>Identified from the chip markings.</p>
+  <table class="stack">
+    <thead><tr><th>Part</th><th>Marking</th><th>Job in the servo</th><th>Maker</th><th>How sure</th></tr></thead>
+    <tbody>
+      <tr><td>MCU</td><td>GD32F130F6P6, TSSOP-20</td><td>Cortex-M3, 48 MHz, 32 KB flash, 4 KB RAM. Runs the position loop, protections and the bus protocol.</td><td>GigaDevice</td><td class="cf">Marking read; specs not independently checked</td></tr>
+      <tr><td>Encoder</td><td>AS5600, SOIC-8</td><td>12-bit on-axis magnetic angle sensor under the output shaft. The only position sensor.</td><td>ams-OSRAM</td><td class="cf">Marking read</td></tr>
+      <tr><td>Gate drivers ×2</td><td>EG2104, SOIC-8</td><td>Half-bridge drivers. Two of them make an H-bridge for the brushed motor.</td><td>EGmicro</td><td class="cf">Marking read; role inferred from the IR2104-style name</td></tr>
+      <tr><td>Q1, Q2</td><td>B3202</td><td>Probably dual MOSFETs: the four H-bridge switches.</td><td>Unknown</td><td class="cf">Inferred from layout; not confirmed</td></tr>
+      <tr><td>RS1</td><td>R010</td><td>10 mΩ shunt for motor current: load reading and overload trip.</td><td>Unknown</td><td class="cf">Marking read</td></tr>
+      <tr><td>U7</td><td>8591, SOT-23</td><td>Unidentified. Possibly the current-sense amplifier next to the shunt.</td><td>Unknown</td><td class="cf">Guess</td></tr>
+      <tr><td>U8</td><td>72K, SOT</td><td>Unidentified. Possibly the 3.3 V regulator for MCU and encoder.</td><td>Unknown</td><td class="cf">Guess</td></tr>
+      <tr><td>Bulk cap</td><td>KM 105 °C, 2612 PET</td><td>Electrolytic on the motor supply.</td><td>Unknown</td><td class="cf">Marking read</td></tr>
+      <tr><td>Connectors ×2</td><td>3-pin, white</td><td>Bus in and out for daisy-chaining: GND, VCC, signal.</td><td>Unknown</td><td class="cf">Pin count observed</td></tr>
+      <tr><td>Motor</td><td>Two-terminal can</td><td>Brushed DC. Cored or coreless is not visible; seller listings disagree.</td><td>Unknown</td><td class="cf">Brushed confirmed by 2 terminals</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<style>
+.take{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:6px}
+.take div{border-top:3px solid var(--g);padding-top:10px}
+.take b{display:block;font:600 17px "Inter Tight",sans-serif;margin-bottom:4px}
+.take p{margin:0;color:var(--mute);font-size:15px}
+footer{max-width:1240px;margin:0 auto;padding:8px 16px 32px;color:var(--mute);font-size:13px}
+</style>
+<footer>Based on published STS3215 specs and the parts as found in the servo. Readouts in the viewer are simulated, not measured.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+
+/* gear stage bars (no 3D needed) */
+const ST=[['Stage 1','10 → 54',5.4,5.4],['Stage 2','11 → 45',45/11,22.09],['Stage 3','11 → 45',45/11,90.37],['Stage 4','11 → 42',42/11,345.06]];
+const lg=Math.log(345.06);
+$('stages').innerHTML=ST.map(([a,b,r,c])=>`<div class="st"><div class="nm"><b>${a}</b>${b} teeth, ${r.toFixed(2)}:1</div><div class="bar"><i style="width:${(Math.log(c)/lg*100).toFixed(1)}%">×${c.toFixed(c<100?2:1)}</i></div><div class="v">${c.toFixed(c<100?2:1)}</div></div>`).join('')+
+`<div class="st tot"><div class="nm"><b>Total</b>output : motor</div><div class="bar"><i style="width:100%">345.06 : 1</i></div><div class="v">345</div></div>`;
+
+if(!window.THREE||!THREE.OrbitControls){$('msg').textContent='3D engine failed to load.';}
+else{
+const TAU=Math.PI*2;
+/* layout, plan mm (x along length, y across width), h = height */
+/* gear layout follows the real gearbox: output at one end, motor pinion at the other,
+   three intermediate gears on three pins in a zigzag. Centre distances are exact for the modules below. */
+const m1=.23,mA=.32,mB=.33,mC=.34;
+const step=(A,d,len)=>{const L=Math.hypot(d[0],d[1]);return [A[0]+d[0]/L*len,A[1]+d[1]/L*len]};
+const dg=a=>[Math.cos(a*Math.PI/180),Math.sin(a*Math.PI/180)];
+const O=[-12.2,0],P3=step(O,dg(-23.525),mC*26.5),P2=step(P3,dg(46.595),mB*28),P1=step(P2,dg(-62.813),mA*28),MM=step(P1,dg(20.013),m1*32);
+const CORN=[[20.2,9.95],[-20.2,9.95],[20.2,-9.95],[-20.2,-9.95]];
+const BS=[[-4.7,10.1],[-4.7,-10.1],[20.2,10.1],[20.2,-10.1]];
+const CX=1.2,LEDP=[-20,0];
+
+const M=(c,m=.3,r=.5,ex={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,metalness:m,roughness:r,side:THREE.DoubleSide},ex));
+const at=(o,x,y,h)=>{o.position.set(x,h,-y);return o};
+const cyl=(r,h,m,seg=40)=>new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,seg),m);
+const box=(w,h,d,m)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
+const ext=(s,d,m,seg=24)=>{const g=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:false,curveSegments:seg});g.rotateX(-Math.PI/2);return new THREE.Mesh(g,m)};
+const circ=(x,y,r,cw=true)=>{const p=new THREE.Path();p.absarc(x,y,r,0,TAU,cw);return p};
+function rr(w,h,r,p){p=p||new THREE.Shape();const x=-w/2,y=-h/2;p.moveTo(x+r,y);p.lineTo(x+w-r,y);p.quadraticCurveTo(x+w,y,x+w,y+r);p.lineTo(x+w,y+h-r);p.quadraticCurveTo(x+w,y+h,x+w-r,y+h);p.lineTo(x+r,y+h);p.quadraticCurveTo(x,y+h,x,y+h-r);p.lineTo(x,y+r);p.quadraticCurveTo(x,y,x+r,y);return p}
+const shell=()=>{const s=rr(45.2,24.7,2.4);s.holes.push(rr(43.4,22.9,1.6,new THREE.Path()));return s};
+function gearShape(z,m,hole,dp){const r=m*z/2,a=TAU/z,h=dp||Math.max(m,.36),rt=r+h,rb=r-1.25*h,p=[];
+  for(let i=0;i<z;i++){const c=i*a;[[c-a*.5,rb],[c-a*.27,rb],[c-a*.12,rt],[c+a*.12,rt],[c+a*.27,rb]].forEach(([t,q])=>p.push(new THREE.Vector2(Math.cos(t)*q,Math.sin(t)*q)))}
+  const s=new THREE.Shape(p);if(hole)s.holes.push(circ(0,0,hole));return s}
+function tex(txt,bg='#17191c',fg='#c9cdd1',w=256,h=128,fs=38){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,w,h);x.fillStyle=fg;x.font=`600 ${fs}px Inter, sans-serif`;x.textAlign='center';x.textBaseline='middle';const L=txt.split('\n');L.forEach((l,i)=>x.fillText(l,w/2,h/2+(i-(L.length-1)/2)*fs*1.15));const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t}
+
+const C={case:0x1d1f22,brass:0xd2b05c,steel:0x9aa1a8,alu:0xc6cacf,pcb:0x1f6b45,chip:0x17191c,pad:0xc9cdd1,can:0xc3c7cb,red:0xc8352e,blue:0x3560c4,beige:0xe8dcc4};
+const caseM=()=>M(C.case,.1,.62);
+
+const rot={},BL=[];
+const blur=(g,x,y,r,h,hc,c,k)=>{const b=at(cyl(r,h,M(c,.4,.5,{transparent:true,opacity:.28,depthWrite:false}),48),x,y,hc);b.visible=false;b.userData.blur=1;b.userData.k=k;g.add(b);BL.push(b)};
+const P=[
+{id:'horn',name:'Servo horn, main shaft',d:[0,114,0],k:0,a:[O[0],O[1],40],s:1,
+ role:'Round aluminium horn on the 25T output spline, held by a centre screw, with 4 mounting holes.',
+ note:'Splined hub, so it turns with the output. Size (20 mm) and hole spacing are estimated from product photos. Torque reaches your link only through the spline fit and the screw, so a loose horn adds slop on top of the gear backlash.',
+ build:g=>{const q=new THREE.Group();at(q,O[0],O[1],0);g.add(q);rot.horn=q;const am=M(0xeef2f5,.35,.22),st=M(0xc9ced3,.4,.3),dk=M(0x2a2d31,.3,.6);
+  const d=new THREE.Shape();d.absarc(0,0,10,0,TAU,false);d.holes.push(circ(0,0,1.7));for(let i=0;i<4;i++){const a=Math.PI/4+i*Math.PI/2;d.holes.push(circ(Math.cos(a)*7,Math.sin(a)*7,1.1))}
+  q.add(at(ext(d,2,am,48),0,0,39));const h=new THREE.Shape();h.absarc(0,0,4.2,0,TAU,false);h.holes.push(circ(0,0,2.95));q.add(at(ext(h,2.6,am,32),0,0,36.4));
+  const c=new THREE.Shape();c.absarc(0,0,4.2,0,TAU,false);c.holes.push(circ(0,0,1.7));q.add(at(ext(c,.8,am,32),0,0,41));
+  q.add(at(cyl(2.2,1,st,24),0,0,42.3));q.add(at(box(.5,.3,3,dk),0,0,42.85));q.add(at(box(3,.3,.5,dk),0,0,42.85))}},
+{id:'horn2',name:'Servo horn, assistant shaft',d:[0,-80,0],k:0,a:[O[0],O[1],-4.5],s:1,
+ role:'Second round horn on the rear boss, coaxial with the output, held by a centre screw.',
+ note:'Plain bore instead of a spline. With both horns fitted, a U-bracket can be held on both sides of the servo (double-axis mounting), which takes bending load off the output bearing. Shown turning with the output, as it does once a bracket joins both horns. Whether the rear shaft is driven internally or is a free pivot is not confirmed.',
+ build:g=>{const q=new THREE.Group();at(q,O[0],O[1],0);g.add(q);rot.horn2=q;const am=M(0xeef2f5,.35,.22),st=M(0xc9ced3,.4,.3),dk=M(0x2a2d31,.3,.6);
+  const d=new THREE.Shape();d.absarc(0,0,10,0,TAU,false);d.holes.push(circ(0,0,1.7));for(let i=0;i<4;i++){const a=Math.PI/4+i*Math.PI/2;d.holes.push(circ(Math.cos(a)*7,Math.sin(a)*7,1.1))}
+  q.add(at(ext(d,2,am,48),0,0,-5.5));const c=new THREE.Shape();c.absarc(0,0,4.2,0,TAU,false);c.holes.push(circ(0,0,1.7));q.add(at(ext(c,.8,am,32),0,0,-6.3));
+  q.add(at(cyl(2.2,1,st,24),0,0,-6.8));q.add(at(box(.5,.3,3,dk),0,0,-7.35));q.add(at(box(3,.3,.5,dk),0,0,-7.35))}},
+{id:'screws',name:'Bottom screws ×4',d:[0,-62,0],k:0,a:[-4.7,-10.1,5],s:-1,
+ role:'Four short screws hold the bottom cover to the middle body.',
+ note:'Two sit beside the connector window and two at the motor-end corners. The top cover has its own four corner screws, which come off with it.',
+ build:g=>{const m=M(0xb8bdc2,.85,.3),k=M(0x1d1f22,.3,.6);BS.forEach(([x,y])=>{g.add(at(cyl(.8,16.5,m,16),x,y,6.45));g.add(at(cyl(1.5,1,k,24),x,y,-2.3))})}},
+{id:'bottom',name:'Bottom cover',d:[0,-40,0],k:.1,a:[20,-12,6],s:1,
+ role:'Lower shell and back face: raised panel with the bus connector window and label recess, status LED window, and a round boss.',
+ note:'The two 3-pin connectors plug in straight through the window and stand slightly proud of the panel. The round boss lines up with the output axis and sticks out about 3.5 mm; it is probably a pivot for an idler horn or bracket, not confirmed. The dark recess toward the motor end holds the label.',
+ build:g=>{const m=caseM();g.add(ext(shell(),13,m));
+  const win=()=>{const w=new THREE.Path();w.moveTo(CX-2.5,-10.7);w.lineTo(CX-2.5,10.7);w.lineTo(CX+2.5,10.7);w.lineTo(CX+2.5,-10.7);w.lineTo(CX-2.5,-10.7);return w};
+  const f=rr(45.2,24.7,2.4);f.holes.push(win());f.holes.push(circ(LEDP[0],LEDP[1],.8));g.add(ext(f,1,m));
+  const pn=new THREE.Shape();pn.moveTo(-8.6,-12.35);pn.lineTo(20.2,-12.35);pn.quadraticCurveTo(22.6,-12.35,22.6,-9.95);pn.lineTo(22.6,9.95);pn.quadraticCurveTo(22.6,12.35,20.2,12.35);pn.lineTo(-8.6,12.35);pn.lineTo(-8.6,-12.35);pn.holes.push(win());
+  g.add(at(ext(pn,1.8,m),0,0,-1.8));
+  BS.forEach(([x,y])=>{g.add(at(cyl(1.4,7,m,24),x,y,3.5));g.add(at(cyl(1.4,3.8,m,24),x,y,11.1))});
+  const b=new THREE.Shape();b.absarc(O[0],O[1],2.7,0,TAU,false);b.holes.push(circ(O[0],O[1],1.4));g.add(at(ext(b,3.5,M(0x26282b,.2,.45),40),0,0,-3.5));
+  g.add(at(cyl(1.4,.4,M(0x0d0e10,.1,.8),24),O[0],O[1],-3.2));
+  g.add(at(box(8.9,.3,12.4,M(0x111214,.2,.18)),12,0,-1.9));g.add(at(cyl(.7,.32,M(0x2b2e32,.4,.4),20),12.6,0,-1.92))}},
+{id:'top',name:'Top cover',d:[0,94,0],k:.1,a:[20,-12,30],s:1,
+ role:'Gear cover. Holds the output bearing and the tops of the gear pins.',
+ note:'PA+GF plastic, held by four corner screws from the top. A raised panel covers the motor end, its curved edge following the output boss. The output spline passes through the boss. Its stiffness sets how well the gear centres hold under load.',
+ build:g=>{const m=caseM();g.add(at(ext(shell(),6.6,m),0,0,27.4));const t=rr(45.2,24.7,2.4);t.holes.push(circ(O[0],O[1],3.3));g.add(at(ext(t,1,m),0,0,34));
+  const b=new THREE.Shape();b.absarc(O[0],O[1],5.8,0,TAU,false);b.holes.push(circ(O[0],O[1],3.3));g.add(at(ext(b,1.2,m),0,0,35));
+  CORN.forEach(([x,y])=>g.add(at(cyl(2,7.6,m,24),x,y,31.2)));
+  const pr=new THREE.Shape(),R=12.1,arc=[];for(let i=0;i<=24;i++){const y=-12.35+i*24.7/24;arc.push([O[0]+Math.sqrt(Math.max(0,R*R-(y-O[1])**2)),y])}
+  pr.moveTo(arc[0][0],arc[0][1]);arc.slice(1).forEach(([x,y])=>pr.lineTo(x,y));pr.lineTo(20.2,12.35);pr.quadraticCurveTo(22.6,12.35,22.6,9.95);pr.lineTo(22.6,-9.95);pr.quadraticCurveTo(22.6,-12.35,20.2,-12.35);pr.lineTo(arc[0][0],arc[0][1]);
+  g.add(at(ext(pr,1.8,m),0,0,35));
+  const k=M(0x1d1f22,.3,.6);CORN.forEach(([x,y])=>g.add(at(cyl(1.5,.8,k,24),x,y,x>0?37.2:35.3)))}},
+{id:'pcb',name:'Control board',d:[0,-20,0],k:.25,a:[-21,-11,7.5],s:-1,
+ role:'Double-sided board with a cut-out for the motor.',
+ note:'Top side, facing the gears: AS5600 right under the output shaft, two EG2104 gate drivers, two B3202 switches, a 10 mΩ shunt, U7, and the solder row for connectors and motor leads. Bottom side: GD32F130F6P6 MCU, bulk electrolytic, two 3-pin bus connectors, regulator and LED.',
+ build:g=>{
+  const L=21.4,W=11.25,c=4.5,s=new THREE.Shape();[[-L+c,-W],[L-c,-W],[L,-W+c],[L,W-c],[L-c,W],[-L+c,W],[-L,W-c],[-L,-W+c]].forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y));
+  s.holes.push(circ(MM[0],MM[1],7.6));[[-4.7,10.1],[-4.7,-10.1]].forEach(([x,y])=>s.holes.push(circ(x,y,.75)));g.add(at(ext(s,1,M(C.pcb,.15,.6),48),0,0,7));
+  const body=M(C.chip,.2,.55),lead=M(C.pad,.8,.3);
+  const chip=(x,y,w,d,h,top,txt,leads,col)=>{const mats=Array(6).fill(col?M(col,.3,.5):body);if(txt)mats[top?2:3]=M(0xffffff,.1,.7,{map:tex(txt)});
+    g.add(at(new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mats),x,y,top?8+h/2:7-h/2));
+    if(leads){const[n,pt]=leads;for(let i=0;i<n;i++){const yy=y+(i-(n-1)/2)*pt;[-1,1].forEach(sx=>g.add(at(box(.9,.25,Math.min(.4,pt*.55),lead),x+sx*(w/2+.35),yy,top?8.13:6.87)))}}};
+  chip(O[0],O[1],3.9,4.9,1.45,1,'AS5600',[4,1.27]);
+  chip(O[0],O[1]+6.2,3.9,4.9,1.45,1,'EG2104',[4,1.27]);chip(O[0],O[1]-6.2,3.9,4.9,1.45,1,'EG2104',[4,1.27]);
+  chip(-6.8,6.7,3.9,4.9,1,1,'B3202',[4,1.27]);chip(-6.8,-6.7,3.9,4.9,1,1,'B3202',[4,1.27]);
+  chip(-6.6,2.4,1.6,2.9,1,1,'8591',[3,.95]);chip(-6.4,-1.9,2.4,4.8,.6,1,'R010',null,0x3a3d40);
+  const pm=M(C.pad,.85,.25);[8.1,5.35,2.6,-2.6,-5.35,-8.1].forEach(y=>{const p=new THREE.Mesh(new THREE.SphereGeometry(.75,16,10),pm);p.scale.y=.6;g.add(at(p,CX,y,8.15))});
+  chip(-15.2,.4,4.4,6.5,1,0,'GD32F130\nF6P6',[10,.65]);
+  chip(-17.2,8.4,3.4,2.4,1.4,0,'72K',null);chip(-19.6,-5,.8,1.6,.6,0,null,null,0xf2f2f2);
+  [[-18.5,-1.5],[-10.6,-7.6],[-10.6,8],[-19,3.5],[-12.5,-9.4],[-12.5,9.6],[-17.5,-8.4]].forEach(([x,y],i)=>chip(x,y,i%2?1.6:.8,i%2?.8:1.6,.5,0,null,null,i%3?0xc9b98f:0x2b2b2b));
+  [[-9.6,-5],[-9.6,4.7],[-4,-.4],[-8.8,.2]].forEach(([x,y],i)=>chip(x,y,1.6,.8,.5,1,null,null,i%2?0xc9b98f:0x2b2b2b));
+  const capS=M(0x23283a,.3,.45,{map:tex('KM 105°C  2612 PET','#23283a','#e8e8e8',512,128,44)}),capE=M(0x9aa1a8,.6,.4);
+  const cp=new THREE.Mesh(new THREE.CylinderGeometry(2.5,2.5,9,32),[capS,capE,capE]);cp.rotation.x=Math.PI/2;g.add(at(cp,-8.3,-1,4.45));
+  const cm=M(C.beige,.05,.7),dk=M(0x2a2622,.2,.8);[5.35,-5.35].forEach(y=>{g.add(at(box(4.6,9.6,10.2,cm),CX,y,2.2));g.add(at(box(3.4,.12,9,dk),CX,y,-2.64));for(let i=-1;i<=1;i++)g.add(at(box(.5,.2,.5,lead),CX,y+i*2.75,-2.74))});
+ }},
+{id:'led',name:'Status LED',d:[0,-20,0],k:.25,a:[LEDP[0],LEDP[1],3],s:-1,quiet:1,
+ role:'Red SMD LED on the board, seen through a light pipe in the bottom cover.',
+ note:'Sits at the output end of the board. With the rear horn fitted the LED itself is hidden, but its red glow spills onto the underside of the horn and the face around it. What its blink patterns mean (power, fault, bus activity) is not documented here.',
+ build:g=>{const r=M(0xff2a2a,.1,.35);r.emissive.setHex(0xff2a2a);r.emissiveIntensity=1.2;g.add(at(box(1.6,.6,.8,r),LEDP[0],LEDP[1],6.7));
+  const lp=M(0xff1a1a,.05,.2);lp.emissive.setHex(0xff1a1a);lp.emissiveIntensity=2.2;g.add(at(cyl(.7,6,lp,20),LEDP[0],LEDP[1],3.4));
+  const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,90,80,1)');gr.addColorStop(.35,'rgba(255,40,30,.55)');gr.addColorStop(1,'rgba(255,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));sp.scale.set(4.5,4.5,1);g.add(at(sp,LEDP[0],LEDP[1],-.4));
+  const pl=new THREE.PointLight(0xff2a1a,2.2,18,1.6);g.add(at(pl,LEDP[0],LEDP[1],-1.2))}},
+{id:'bearing',name:'Output ball bearing',d:[0,78,0],k:.25,a:[O[0],O[1],33],s:-1,
+ role:'The only rolling bearing in the servo.',
+ note:'Sits on the output hub under the top cover. The three intermediate gears turn on plain steel pins instead.',
+ build:g=>{const sm=M(0xd0d5da,.9,.22);const race=(ro,ri)=>{const s=new THREE.Shape();s.absarc(0,0,ro,0,TAU,false);s.holes.push(circ(0,0,ri));return ext(s,2,sm,40)};
+  const q=new THREE.Group();q.add(race(5.6,4.9));q.add(race(3.7,3.05));for(let i=0;i<8;i++){const a=i/8*TAU;q.add(at(new THREE.Mesh(new THREE.SphereGeometry(.65,14,10),sm),Math.cos(a)*4.3,Math.sin(a)*4.3,1))}
+  at(q,O[0],O[1],32);g.add(q)}},
+{id:'output',name:'Output gear + shaft',d:[0,62,0],k:.4,a:[O[0],O[1],31.2],s:1,
+ role:'42T brass wheel, 25T spline (OD 5.9 mm) with M3 thread, steel shaft down to the magnet.',
+ note:'Stage 4: driven by the 11T pinion of the stage-3 gear, 42/11 = 3.82:1. The shaft runs past the motor to put the magnet over the AS5600.',
+ build:g=>{const q=new THREE.Group();at(q,O[0],O[1],0);g.add(q);rot.output=q;const br=M(C.brass,.85,.3),st=M(0xffc93c,.35,.25);
+  q.add(at(ext(gearShape(42,mC,1),1.2,st),0,0,29.4));q.add(at(cyl(3,3.4,st,32),0,0,32.3));
+  const sp=gearShape(25,5.9/27,1.25,5.9/27);q.add(at(ext(sp,5,M(0xd9961c,.4,.28),16),0,0,34));q.add(at(cyl(1,17,st,20),0,0,20.9))}},
+{id:'magnet',name:'Encoder magnet',d:[0,62,0],k:.4,a:[O[0],O[1],11.4],s:-1,
+ role:'Nickel-plated disc magnet in a black plastic carrier at the bottom of the output shaft.',
+ note:'Seen from the board side once the PCB is out: a plated disc, about the size of a standard 6 mm sensor magnet, in a round carrier. The plating hides the poles. Diametric magnetisation is inferred because the AS5600 needs it. About 1 mm above the AS5600 in this model; the real gap is not measured. Any wobble of the long shaft shows up directly as angle error.',
+ build:g=>{const q=new THREE.Group();at(q,O[0],O[1],0);g.add(q);rot.magnet=q;
+  q.add(at(cyl(3,2,M(0xdcdfe2,.9,.22),40),0,0,11.4));const pm=M(0x1d1f22,.1,.6),r=new THREE.Shape();r.absarc(0,0,4,0,TAU,false);r.holes.push(circ(0,0,3.02));q.add(at(ext(r,2.4,pm,40),0,0,10.4));q.add(at(cyl(4,.6,pm,40),0,0,13.1))}},
+{id:'motor',name:'Brushed DC motor',d:[0,-20,0],k:.25,a:[20,-6,14],s:1,
+ role:'Two-terminal can motor with a 10T brass pinion.',
+ note:'Brushed, so a simple H-bridge drives it. No sensor on the motor, so the firmware never knows motor speed or where the gear slack is. Its leads are soldered to the board (pad marked M+), so motor and board come out as one unit. The can marking is partly readable (16775) but not identified. Diameter is about 15 mm, an estimate.',
+ build:g=>{const cm=M(0xd5d9dd,.35,.28),dk=M(0x2a2d31,.3,.6);g.add(at(cyl(7.5,18.4,cm,48),MM[0],MM[1],14.2));g.add(at(cyl(6.3,.8,dk,40),MM[0],MM[1],4.6));
+  g.add(at(cyl(2.4,1.2,cm,24),MM[0],MM[1],24));
+  const tm=M(0xd8dde2,.8,.3);[[-4.5,2.6],[-4.5,-2.6]].forEach(([dx,dy])=>g.add(at(box(1.6,.8,1.2,tm),MM[0]+dx,MM[1]+dy,3.8)));
+  const wm=M(C.red,.1,.6);[[2.6,1],[-2.6,-1]].forEach(([dy,s])=>{const v=(x,y,h)=>new THREE.Vector3(x,h,-y);const c=new THREE.CatmullRomCurve3([v(MM[0]-4.5,MM[1]+dy,3.6),v(6.2,s>0?5.5:-6.5,2.8),v(4.8,s>0?7.6:-8,5),v(4.6,s>0?7.8:-8.2,6.9)]);g.add(new THREE.Mesh(new THREE.TubeGeometry(c,24,.42,8,false),wm))});
+  const q=new THREE.Group();at(q,MM[0],MM[1],0);g.add(q);rot.motor=q;q.add(at(cyl(.75,3.7,M(C.steel,.9,.25),16),0,0,25.45));
+  q.add(at(ext(gearShape(10,m1,.5),1.4,M(0xd9961c,.4,.28)),0,0,25.9));blur(g,MM[0],MM[1],1.55,1.45,26.6,0xd9961c,'m')}},
+{id:'body',name:'Middle body',d:[0,0,0],k:0,fixed:1,a:[-20,-12,15],s:-1,
+ role:'Main shell: upper motor bay and the gearbox floor.',
+ note:'Holds the motor, the gear pins and the bushing for the long output shaft. The underside has stiffening ribs and a round boss around the magnet carrier. Rib layout here is simplified. Stays in place in this view.',
+ build:g=>{const m=caseM();g.add(at(ext(shell(),14.4,m),0,0,13));const sm=M(0x0b0c0d,.1,.8),seam=()=>{const r=rr(45.36,24.86,2.48);r.holes.push(rr(45.2,24.7,2.4,new THREE.Path()));return r};g.add(at(ext(seam(),.28,sm),0,0,13));g.add(at(ext(seam(),.28,sm),0,0,27.12));const f=rr(45.2,24.7,2.4);f.holes.push(circ(MM[0],MM[1],2.6));f.holes.push(circ(O[0],O[1],1.3));g.add(at(ext(f,1,m),0,0,23.6));
+  CORN.forEach(([x,y])=>g.add(at(cyl(2,14.4,m,24),x,y,20.2)));BS.forEach(([x,y])=>g.add(at(cyl(1.4,3,m,24),x,y,14.5)));const t=new THREE.Shape();t.absarc(O[0],O[1],2.2,0,TAU,false);t.holes.push(circ(O[0],O[1],1.2));g.add(at(ext(t,10,m),0,0,13.6));const rg=new THREE.Shape();rg.absarc(O[0],O[1],5.3,0,TAU,false);rg.holes.push(circ(O[0],O[1],4.6));g.add(at(ext(rg,3,m,40),0,0,13));
+  g.add(at(box(.8,2.5,20,m),-4.2,0,14.25));[8.5,-8.5].forEach(y=>g.add(at(box(16.4,2.5,.8,m),-12.8,y,14.25)));g.add(at(box(.8,2.5,20,m),-20.6,0,14.25))}},
+{id:'pins',name:'Gear pins',d:[0,0,0],k:0,fixed:1,a:[P3[0],P3[1],33],s:1,
+ role:'Three pins, one per intermediate gear (shown in gold for visibility).',
+ note:'Plain bearings: each gear bore turns on a steel pin held in plastic. No rolling bearings inside the gear train.',
+ build:g=>{const m=M(0xffc93c,.35,.25);[P1,P2,P3].forEach(p=>g.add(at(cyl(.75,9.4,m,16),p[0],p[1],29.3)))}},
+{id:'g3',name:'Stage 3 gear, 45/11',d:[0,36,0],k:.55,a:[P3[0],P3[1],28],s:1,
+ role:'45T wheel with an 11T pinion, on its own pin next to the output gear.',
+ note:'Third layer of the stack. Driven by the stage-2 pinion below; its own pinion drives the 42T output gear on the top layer.',
+ build:g=>{const q=new THREE.Group();at(q,P3[0],P3[1],0);g.add(q);rot.g3=q;q.add(at(ext(gearShape(45,mB,.75),1,M(0xffc93c,.35,.25)),0,0,27.5));q.add(at(ext(gearShape(11,mC,.75),2.1,M(0xd9961c,.4,.28)),0,0,28.5))}},
+{id:'g2',name:'Stage 2 gear, 45/11',d:[0,8,0],k:.85,a:[P2[0],P2[1],25.4],s:-1,
+ role:'45T wheel with an 11T pinion, the lowest gear in the stack.',
+ note:'Sits on the gearbox floor in the middle of the case. Driven by the short stage-1 pinion right beside it; its own pinion reaches up past stage 1 to drive stage 3. 45/11 = 4.09:1.',
+ build:g=>{const q=new THREE.Group();at(q,P2[0],P2[1],0);g.add(q);rot.g2=q;q.add(at(ext(gearShape(45,mA,.75),1,M(0xffc93c,.35,.25)),0,0,24.9));q.add(at(ext(gearShape(11,mB,.75),2.6,M(0xd9961c,.4,.28)),0,0,25.9));blur(g,P2[0],P2[1],7.6,1.05,25.4,0xffc93c,'g2');blur(g,P2[0],P2[1],2.2,2.65,27.2,0xd9961c,'g2')}},
+{id:'g1',name:'Stage 1 gear, 54/11',d:[0,22,0],k:.7,a:[P1[0],P1[1],26.6],s:-1,
+ role:'54T wheel with an 11T pinion, second layer at the motor end.',
+ note:'Meshes the 10T motor pinion: 54/10 = 5.4:1. Sits just above the stage-2 wheel, and its short pinion underneath drives it directly. Shown in gold here; the real wheel is silver-coloured, aluminium or steel, not confirmed.',
+ build:g=>{const q=new THREE.Group();at(q,P1[0],P1[1],0);g.add(q);rot.g1=q;q.add(at(ext(gearShape(54,m1,.75),1,M(0xffc93c,.35,.25)),0,0,26.1));q.add(at(ext(gearShape(11,mA,.75),1.2,M(0xd9961c,.4,.28)),0,0,24.9));blur(g,P1[0],P1[1],6.6,1.05,26.6,0xffc93c,'g1');blur(g,P1[0],P1[1],2.15,1.25,25.5,0xd9961c,'g1')}}
+];
+
+const stage=$('vp'),cv=$('cv');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();R.setClearColor(0x000000,0);
+const cam=new THREE.PerspectiveCamera(35,1,1,3000);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a94a0,.85));
+[[0xffffff,.95,[60,120,80]],[0xbfe0ff,.45,[-90,-30,-60]],[0xffffff,.35,[0,40,160]]].forEach(([c,i,p])=>{const l=new THREE.DirectionalLight(c,i);l.position.set(...p);scene.add(l)});
+const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.dampingFactor=.08;
+
+const pick=[];
+P.forEach(p=>{const g=new THREE.Group();p.build(g);scene.add(g);p.g=g;p.mats=new Set();g.traverse(o=>{if(o.isMesh){o.userData.pid=p.id;pick.push(o);(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>p.mats.add(m))}})});
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const isCase=id=>id==='top'||id==='body'||id==='bottom';
+
+/* labels */
+const L=$('labels'),PL=$('plist'),SV=$('lines'),NS='http://www.w3.org/2000/svg';
+P.forEach(p=>{const d=document.createElement('div');d.className='lbl';d.textContent=p.name;d.style.opacity=0;d.onclick=()=>select(p.id);L.appendChild(d);p.lbl=d;
+  const ln=document.createElementNS(NS,'line');ln.setAttribute('stroke','rgba(36,54,74,.6)');ln.setAttribute('stroke-width','1');SV.appendChild(ln);p.ln=ln;
+  const b=document.createElement('button');b.type='button';b.textContent=p.name;b.onclick=()=>select(p.id);PL.appendChild(b);p.btn=b});
+
+let sel=null;
+function select(id){
+  sel=sel===id?null:id;
+  P.forEach(p=>{const on=p.id===sel;p.mats.forEach(m=>{if(!m.userData.e0)m.userData.e0=[m.emissive.getHex(),m.emissiveIntensity];m.emissive.setHex(on?0xff6f59:m.userData.e0[0]);m.emissiveIntensity=on?.4:m.userData.e0[1]});p.lbl.classList.toggle('on',on);p.btn.classList.toggle('on',on)});
+  const info=$('info');info.textContent='';
+  const h=document.createElement('h2'),a=document.createElement('p'),b=document.createElement('p');b.className='note';
+  if(sel){const p=byId[sel];h.textContent=p.name;a.textContent=p.role;b.textContent=p.note}
+  else{h.textContent='Pick a part';b.textContent='Tap a part in the view or the list. Run the motor to watch 345:1 at work: the motor pinion spins, the output barely moves, and the AS5600 count ticks up.'}
+  info.append(h,a,b);
+}
+
+/* state */
+let e=0,eT=0,run=false,tm=0,rps=3,auto=true;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const loc=p=>p.fixed?e:ease(Math.min(1,Math.max(0,(e-p.k*.45)/.55)));
+const ex=$('ex'),bA=$('bAsm'),xr=$('bXr');
+const syncBtn=()=>{bA.textContent=eT>.5?'Assemble':'Disassemble'};
+bA.onclick=()=>{eT=eT>.5?0:1;syncBtn()};
+ex.oninput=()=>{e=eT=ex.value/100;syncBtn()};
+$('sp').oninput=ev=>{rps=ev.target.value/2;$('spV').textContent=rps+' rev/s'};
+const tog=(b,f)=>{b.onclick=()=>{const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);f(v)}};
+tog($('bRun'),v=>run=v);
+let real=false,outRpm=15,dirn=1;
+$('bDir').onclick=()=>{dirn=-dirn;$('bDir').textContent=dirn>0?'Forward ⟳':'Reverse ⟲'};const RAT=345.06;
+const sr=$('sr'),srV=$('srV'),slS=$('slS'),slR=$('slR');
+const srTxt=()=>{const m=outRpm*RAT;srV.textContent=`${outRpm} rpm, motor ${Math.round(m/60)} rev/s (${Math.round(m).toLocaleString()} rpm)`};
+sr.oninput=()=>{outRpm=+sr.value;srTxt()};srTxt();
+tog($('bReal'),v=>{real=v;if(v){outRpm=15;sr.value=15;srTxt()}if(v&&!run){run=true;$('bRun').setAttribute('aria-pressed','true')}slS.hidden=v;slR.hidden=!v});
+const BG={m:rot.motor,g1:rot.g1,g2:rot.g2},bst={};
+function setBlur(k,v){if(bst[k]===v)return;bst[k]=v;BL.filter(b=>b.userData.k===k).forEach(b=>b.visible=v);
+  BG[k].traverse(o=>{if(o.isMesh){o.material.transparent=v;o.material.opacity=v?.6:1;o.material.needsUpdate=true}})}
+const cut=new THREE.Plane(new THREE.Vector3(0,0,-1),0);
+tog($('bCut'),v=>R.clippingPlanes=v?[cut]:[]);
+const setXr=v=>P.filter(p=>isCase(p.id)).forEach(p=>p.mats.forEach(m=>{m.transparent=v;m.opacity=v?.14:1;m.depthWrite=!v;m.needsUpdate=true}));
+tog(xr,setXr);setXr(true);
+
+/* camera framing: follows explode until the user orbits */
+const dir=new THREE.Vector3(.95,.62,1.2).normalize(),tgt=new THREE.Vector3(),des=new THREE.Vector3();
+function fitDist(){const a=cv.clientWidth/cv.clientHeight,t=Math.tan(17.5*Math.PI/180);
+  const d0=Math.max(30/t,40/(t*a))*1.25,d1=Math.max(152/t,45/(t*a))*1.15;return d0+(d1-d0)*e}
+ctl.addEventListener('start',()=>auto=false);
+$('bView').onclick=()=>{auto=true;tm=0;th0=null};
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(stage);size();
+tgt.set(0,17,0);cam.position.copy(dir).multiplyScalar(fitDist()).add(tgt);ctl.target.copy(tgt);
+
+/* picking */
+const rc=new THREE.Raycaster(),nv=new THREE.Vector2();let down=null;
+cv.addEventListener('pointerdown',ev=>down=[ev.clientX,ev.clientY]);
+cv.addEventListener('pointerup',ev=>{if(!down||Math.hypot(ev.clientX-down[0],ev.clientY-down[1])>5)return;
+  const r=cv.getBoundingClientRect();nv.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);rc.setFromCamera(nv,cam);
+  const xo=xr.getAttribute('aria-pressed')==='true',cu=R.clippingPlanes.length>0;
+  const hit=rc.intersectObjects(pick,false).find(h=>h.object.visible&&!(cu&&h.point.z>0)&&!(xo&&isCase(h.object.userData.pid)));
+  if(hit)select(hit.object.userData.pid)});
+
+/* gear kinematics: phase-correct meshing */
+const mesh=(A,B,Za,ta,Zb)=>{const f=Math.atan2(B[1]-A[1],B[0]-A[0]);return f+Math.PI-(Math.PI-Za*(f-ta))/Zb};
+const v=new THREE.Vector3(),w2=new THREE.Vector3(),clock=new THREE.Clock();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let th0=null;
+function frame(){
+  const dt=Math.min(clock.getDelta(),.05);
+  if(e!==eT){const st=reduce?1:dt*.45;e=Math.abs(eT-e)<st?eT:e+Math.sign(eT-e)*st;ex.value=Math.round(e*100)}
+  P.forEach(p=>{const t=loc(p);p.g.position.set(p.d[0]*t,p.d[1]*t,p.d[2]*t)});
+  const mr=real?outRpm*RAT/60:rps;if(run)tm+=dt*TAU*mr*dirn;
+  const bo=real&&run;setBlur('m',bo&&mr>20);setBlur('g1',bo&&mr*10/54>20);setBlur('g2',bo&&mr*10/54*11/45>20);
+  const t1=mesh(MM,P1,10,tm,54),t2=mesh(P1,P2,11,t1,45),t3=mesh(P2,P3,11,t2,45),to=mesh(P3,O,11,t3,42);
+  rot.motor.rotation.y=tm;rot.g1.rotation.y=t1;rot.g2.rotation.y=t2;rot.g3.rotation.y=t3;rot.output.rotation.y=rot.magnet.rotation.y=rot.horn.rotation.y=rot.horn2.rotation.y=to;
+  if(th0===null)th0=to;
+  const dO=to-th0,od=dO*180/Math.PI;
+  $('rM').textContent=(tm/TAU).toFixed(1);$('rO').textContent=od.toFixed(2)+'°';$('rA').textContent=Math.floor(((dO%TAU)+TAU)%TAU/TAU*4096);
+  if(auto){des.set(0,17+(36-17)*e,0);tgt.lerp(des,.08);ctl.target.copy(tgt);w2.copy(dir).multiplyScalar(fitDist()).add(tgt);cam.position.lerp(w2,.08)}
+  ctl.update();R.render(scene,cam);
+  const W=cv.clientWidth,H=cv.clientHeight;
+  const nar=W<600;
+  P.forEach(p=>{const t=loc(p),show=(nar||p.quiet)?p.id===sel:((p.fixed?e>.85:t>.85)||p.id===sel);
+    v.set(p.a[0],p.a[2],-p.a[1]).add(p.g.position);v.project(cam);
+    const ax=(v.x*.5+.5)*W,ay=(-v.y*.5+.5)*H,vis=show&&v.z<1;
+    const off=nar?28:70,lx=p.s>0?Math.min(W-12,ax+off):Math.max(12,ax-off),bw=p.lbl.offsetWidth;
+    const left=p.s>0?Math.min(lx,W-bw-8):Math.max(8,lx-bw);
+    p.lbl.style.opacity=vis?1:0;p.lbl.style.pointerEvents=vis?'auto':'none';p.lbl.style.transform=`translate(${left}px,${ay-12}px)`;
+    p.ln.setAttribute('x1',ax);p.ln.setAttribute('y1',ay);p.ln.setAttribute('x2',p.s>0?left:left+bw);p.ln.setAttribute('y2',ay);p.ln.style.opacity=vis?1:0});
+  requestAnimationFrame(frame);
+}
+$('msg').remove();select(null);frame();
+setTimeout(()=>{eT=1;syncBtn()},600);
+}
+}
+</script>
+</body>
+</html>
